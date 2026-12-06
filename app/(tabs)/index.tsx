@@ -23,6 +23,8 @@ export default function TabHome() {
       name: string;
       email: string;
     }>("SELECT * FROM users");
+    console.log("SQLite database records:");
+    console.log(result);
     setData(result);
   };
 

@@ -6,7 +6,7 @@ const createDbIfNeeded = async (db: SQLiteDatabase) => {
   //   console.log("Creating database");
   try {
     const response = await db.execAsync(
-      "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, image TEXT)",
+      "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT)",
     );
     console.log("Database created", response);
   } catch (error) {
