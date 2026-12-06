@@ -1,56 +1,63 @@
-# Welcome to your Expo app 👋
+# Assignment 9 – Offline Storage with SQLite
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+This React Native mobile application was developed for ACS-5413 Mobile Development at the University of Oklahoma. The purpose of this assignment is to demonstrate offline data storage using SQLite and implement the four fundamental CRUD operations (Create, Read, Update, and Delete).
 
-1. Install dependencies
+The application allows users to create, view, edit, and delete user records without requiring an internet connection. All records are stored locally on the device and persist between application sessions.
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- **Create:** Add new user records containing a name and email address.
+- **Read:** Retrieve and display existing records from SQLite.
+- **Update:** Modify existing user records.
+- **Delete:** Permanently remove records from the database.
+- **Delete Confirmation:** Prevent accidental deletion through a confirmation prompt.
+- **Offline Storage:** Store and retrieve data locally without an internet connection.
+- **Data Persistence:** Retain saved records between application sessions.
+- **UI Styling:** University of Oklahoma crimson and cream color scheme.
 
-   ```bash
-   npx expo start
-   ```
+## Technologies Used
 
-In the output, you'll find options to open the app in a
+- React Native
+- Expo
+- Expo Router
+- Expo SQLite
+- TypeScript
+- Android Studio
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Database Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+The application uses a local SQLite database named `test.db` containing a `users` table.
 
-## Get a fresh project
+| Column | Data Type | Description                   |
+| ------ | --------- | ----------------------------- |
+| id     | INTEGER   | Auto-incrementing primary key |
+| name   | TEXT      | User's name                   |
+| email  | TEXT      | User's email address          |
+| image  | TEXT      | Reserved for image data       |
 
-When you're ready, run:
+## Application Structure
 
-```bash
-npm run reset-project
-```
+- `app/_layout.tsx` – Initializes the SQLite database and provides database access throughout the application.
+- `app/(tabs)/_layout.tsx` – Configures tab navigation and navigation styling.
+- `app/(tabs)/index.tsx` – Displays user records and handles deletion.
+- `app/(tabs)/settings.tsx` – Settings screen.
+- `app/modal.tsx` – Handles creating and updating user records.
+- `app/+not-found.tsx` – Handles invalid navigation routes.
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Installation and Running
 
-### Other setup steps
+1. Clone the repository.
+2. Install the required dependencies using `npm install`.
+3. Start the application using `npx expo start`.
+4. Press `a` to launch the application on an Android emulator or open the application on a compatible physical device.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## UI Styling
 
-## Learn more
+The application incorporates the University of Oklahoma color scheme:
 
-To learn more about developing your project with Expo, look at the following resources:
+- Crimson: `#841617`
+- Cream: `#FDF9D8`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+These colors are applied throughout the application, including navigation, headers, buttons, backgrounds, and input fields.
