@@ -45,7 +45,7 @@ export default function ItemModal() {
   const handleSave = async () => {
     try {
       const response = await database.runAsync(
-        `INSERT INTO users (name, email, image) VALUES (?, ?, ?)`,
+        `INSERT INTO users (name, email) VALUES (?, ?)`,
         [name, email, ""],
       );
       console.log("Item saved successfully:", response?.changes!);
